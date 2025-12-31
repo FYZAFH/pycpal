@@ -1,0 +1,22 @@
+[package]
+name = "cpal-python"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.77"
+
+[lib]
+name = "_cpal"
+crate-type = ["cdylib"]
+
+[features]
+default = []
+asio = ["cpal/asio"]
+jack = ["cpal/jack"]
+custom = ["cpal/custom"]
+wasm-bindgen = ["cpal/wasm-bindgen"]
+audioworklet = ["cpal/audioworklet"]
+
+[dependencies]
+cpal = { path = "cpal" }
+pyo3 = { version = "0.22", features = ["abi3-py38", "extension-module"] }
+

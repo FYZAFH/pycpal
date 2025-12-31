@@ -1,0 +1,24 @@
+[build-system]
+requires = ["maturin>=1.6,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "cpal-python"
+version = "0.1.0"
+description = "Python bindings for the Rust CPAL audio library"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "Apache-2.0" }
+authors = [{ name = "cpal-python contributors" }]
+classifiers = [
+  "Programming Language :: Python",
+  "Programming Language :: Rust",
+  "License :: OSI Approved :: Apache Software License",
+  "Operating System :: OS Independent",
+]
+
+[tool.maturin]
+bindings = "pyo3"
+python-source = "python"
+module-name = "cpal._cpal"
+sdist-include = ["cpal/**", "python/**", "README.md", "LICENSE*"]
